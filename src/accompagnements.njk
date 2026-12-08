@@ -9,6 +9,7 @@ ogTitle: "Accompagnements — Mélodie Noël, Diététique & Hypnose"
 ogDescription: "Manger avec plaisir, vivre en équilibre. Un accompagnement sur mesure, sans régime ni privation."
 ---
 <main id="main">
+{%- from "blocks.njk" import freeBlocks -%}
 
   <!-- HERO -->
   <section class="page-hero page-hero--gold">
@@ -205,6 +206,8 @@ ogDescription: "Manger avec plaisir, vivre en équilibre. Un accompagnement sur 
       <p class="tarif-note">{{ accompagnements.tarifs.note }}</p>
     </div>
   </section>
+
+{{ freeBlocks(accompagnements.blocks) }}
 
   <!-- CTA -->
   <section class="cta-band cta-band--light">

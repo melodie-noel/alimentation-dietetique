@@ -123,6 +123,36 @@ collections:
               - { label: "Phrase d'élan", name: elan, widget: string, required: false }
               - { label: "Libellé du bouton", name: ctaLabel, widget: string }
               - { label: "Infos pratiques", name: meta, widget: string }
+          - label: "Blocs libres (ajouter / déplacer)"
+            name: blocks
+            label_singular: "Bloc"
+            widget: list
+            required: false
+            hint: "Ajoutez des blocs et glissez-les pour les réordonner. Ils s'affichent en bas de la page."
+            types:
+              - label: "Bloc texte"
+                name: text
+                widget: object
+                summary: "Texte — {{fields.title}}"
+                fields:
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+              - label: "Bloc image + texte"
+                name: imageText
+                widget: object
+                summary: "Image + texte — {{fields.title}}"
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Texte alternatif de l'image (accessibilité)", name: alt, widget: string, required: false }
+                  - label: "Position de l'image"
+                    name: imagePos
+                    widget: select
+                    default: "gauche"
+                    options:
+                      - { label: "À gauche", value: "gauche" }
+                      - { label: "À droite", value: "droite" }
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
       - name: entreprise
         label: Page Entreprise
         file: src/_data/entreprise.json
@@ -232,6 +262,36 @@ collections:
                 media_folder: "/src/assets/flyers"
                 public_folder: "/assets/flyers"
                 hint: "Téléversez ici la plaquette PDF à jour (couleurs actualisées) ; elle remplacera l'actuelle."
+          - label: "Blocs libres (ajouter / déplacer)"
+            name: blocks
+            label_singular: "Bloc"
+            widget: list
+            required: false
+            hint: "Ajoutez des blocs et glissez-les pour les réordonner. Ils s'affichent en bas de la page."
+            types:
+              - label: "Bloc texte"
+                name: text
+                widget: object
+                summary: "Texte — {{fields.title}}"
+                fields:
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+              - label: "Bloc image + texte"
+                name: imageText
+                widget: object
+                summary: "Image + texte — {{fields.title}}"
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Texte alternatif de l'image (accessibilité)", name: alt, widget: string, required: false }
+                  - label: "Position de l'image"
+                    name: imagePos
+                    widget: select
+                    default: "gauche"
+                    options:
+                      - { label: "À gauche", value: "gauche" }
+                      - { label: "À droite", value: "droite" }
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
       - name: accompagnements
         label: Page Accompagnements
         file: src/_data/accompagnements.json
@@ -363,3 +423,33 @@ collections:
               - { label: "Texte", name: text, widget: text }
               - { label: "Libellé du bouton", name: ctaLabel, widget: string }
               - { label: "Lien du bouton", name: ctaHref, widget: string }
+          - label: "Blocs libres (ajouter / déplacer)"
+            name: blocks
+            label_singular: "Bloc"
+            widget: list
+            required: false
+            hint: "Ajoutez des blocs et glissez-les pour les réordonner. Ils s'affichent en bas de la page."
+            types:
+              - label: "Bloc texte"
+                name: text
+                widget: object
+                summary: "Texte — {{fields.title}}"
+                fields:
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+              - label: "Bloc image + texte"
+                name: imageText
+                widget: object
+                summary: "Image + texte — {{fields.title}}"
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Texte alternatif de l'image (accessibilité)", name: alt, widget: string, required: false }
+                  - label: "Position de l'image"
+                    name: imagePos
+                    widget: select
+                    default: "gauche"
+                    options:
+                      - { label: "À gauche", value: "gauche" }
+                      - { label: "À droite", value: "droite" }
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }

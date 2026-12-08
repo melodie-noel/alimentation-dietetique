@@ -9,6 +9,7 @@ ogTitle: "En entreprise — Mélodie Noël, Diététique & Hypnose"
 ogDescription: "Bien manger, mieux travailler. Des interventions originales alliant diététique et hypnose pour vos équipes."
 ---
 <main id="main">
+{%- from "blocks.njk" import freeBlocks -%}
 
   <!-- HERO -->
   <section class="page-hero page-hero--green">
@@ -88,6 +89,8 @@ ogDescription: "Bien manger, mieux travailler. Des interventions originales alli
       <div class="topics cascade" aria-label="Idées de sujet">{% for t in entreprise.themes.items %}<span class="topic t-{{ t.couleur }}"><span class="dot" aria-hidden="true"></span>{{ t.texte }}</span>{% endfor %}</div>
     </div>
   </section>
+
+{{ freeBlocks(entreprise.blocks) }}
 
   <!-- CTA -->
   <section class="cta-band cta-band--light">

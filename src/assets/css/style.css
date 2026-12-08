@@ -679,3 +679,29 @@ h2{font-size:clamp(1.5rem,2.25vw,1.78rem)}
 }
 
 .form-ok{margin-top:18px;padding:14px 18px;border-radius:14px;background:#EAF4E7;border:1px solid #4E9D3F;color:#2F6A26;font-weight:600}
+
+/* ===========================================================
+   Blocs libres (CMS) — « texte » et « image + texte »
+   Calés sur le design system (titres vert Hanken, corps ink).
+   =========================================================== */
+.free-blocks .wrap{display:flex;flex-direction:column;gap:clamp(48px,7vw,86px)}
+.fb-title{font-size:clamp(1.85rem,3.3vw,2.4rem);color:var(--vert);line-height:1.08;letter-spacing:-.01em;margin:0 0 16px}
+.fb-body{font-size:1.1rem;color:var(--ink);line-height:1.7}
+.fb-body a{color:var(--vert);text-decoration:underline;text-underline-offset:3px}
+.fb--text{max-width:44em}
+/* image + texte : 2 colonnes, image à gauche par défaut, à droite si demandé */
+.fb--media{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.fb--media.fb--imgright .fb-media{order:2}
+.fb-media{margin:0}
+.fb-media img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 20px 50px -30px rgba(31,27,23,.4)}
+@media(max-width:760px){
+  .fb--media{grid-template-columns:1fr;gap:22px}
+  .fb--media.fb--imgright .fb-media{order:0}
+}
+
+/* Blocs libres : rendu Markdown (paragraphes, listes, liens) */
+.fb-body p{margin:0 0 1em}
+.fb-body p:last-child{margin-bottom:0}
+.fb-body ul,.fb-body ol{margin:.2em 0 1em 1.25em}
+.fb-body li{margin:.25em 0}
+.fb-body li:last-child{margin-bottom:0}

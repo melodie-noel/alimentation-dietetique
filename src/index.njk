@@ -9,6 +9,7 @@ ogDescription: "Et si tout partait d'un déclic ? Diététique + hypnose à Mais
 jsonld: true
 ---
 <main id="main">
+{%- from "blocks.njk" import freeBlocks -%}
 
 <!-- HERO -->
 <section class="hero">
@@ -134,6 +135,8 @@ jsonld: true
     </div>
   </div>
 </section>
+
+{{ freeBlocks(home.blocks) }}
 
 <!-- CONTACT -->
 <section class="contact pad" id="contact">

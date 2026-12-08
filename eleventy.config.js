@@ -31,6 +31,24 @@ module.exports = function (eleventyConfig) {
     return out;
   });
 
+  // md : vrai rendu Markdown (gras, italique, liens, listes) pour les blocs libres.
+  //   html:false  -> le HTML brut saisi au CMS est neutralisé (sécurité)
+  //   breaks:true -> un simple retour à la ligne devient un <br>
+  //   linkify     -> une URL collée devient un lien cliquable
+  // Les liens externes (http/https) s'ouvrent dans un nouvel onglet.
+  const md = require("markdown-it")({ html: false, breaks: true, linkify: true });
+  const _mdLinkOpen = md.renderer.rules.link_open
+    || function (t, i, o, e, s) { return s.renderToken(t, i, o); };
+  md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
+    const href = tokens[idx].attrGet("href") || "";
+    if (/^https?:\/\//i.test(href)) {
+      tokens[idx].attrSet("target", "_blank");
+      tokens[idx].attrSet("rel", "noopener");
+    }
+    return _mdLinkOpen(tokens, idx, options, env, self);
+  };
+  eleventyConfig.addFilter("md", (value) => (value ? md.render(value) : ""));
+
   // --- Typographie française : espaces insécables au build ---
   // Avant « : » -> espace insécable (U+00A0) ; avant « ; ! ? » et dans les
   // guillemets « … » -> espace fine insécable (U+202F). N'agit QUE sur le texte

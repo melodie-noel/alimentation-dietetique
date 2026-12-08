@@ -1,0 +1,34 @@
+{# ===========================================================
+   Blocs libres éditables au CMS (Decap "types")
+   - "text"      : titre (facultatif) + texte
+   - "imageText" : image (gauche/droite) + titre + texte
+   Rendu calé sur le design system du site.
+   =========================================================== #}
+{% macro freeBlocks(blocks) %}
+{%- if blocks and blocks.length -%}
+<section class="sec free-blocks">
+    <div class="wrap">
+{%- for b in blocks %}
+{%- if b.type == "text" %}
+      <div class="fb fb--text reveal">
+{%- if b.title %}
+        <h2 class="fb-title">{{ b.title }}</h2>
+{%- endif %}
+        <div class="fb-body">{{ b.body | md | safe }}</div>
+      </div>
+{%- elif b.type == "imageText" %}
+      <div class="fb fb--media reveal{% if b.imagePos == 'droite' %} fb--imgright{% endif %}">
+        <figure class="fb-media"><img src="{{ b.image }}" alt="{{ b.alt | default('', true) }}" loading="lazy"></figure>
+        <div class="fb-text">
+{%- if b.title %}
+          <h2 class="fb-title">{{ b.title }}</h2>
+{%- endif %}
+          <div class="fb-body">{{ b.body | md | safe }}</div>
+        </div>
+      </div>
+{%- endif %}
+{%- endfor %}
+    </div>
+</section>
+{%- endif -%}
+{% endmacro %}
