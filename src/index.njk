@@ -15,8 +15,8 @@ jsonld: true
 <section class="hero">
   <div class="wrap"><div class="inner">
     <p class="eyebrow">{{ home.hero.eyebrow }}</p>
-    <h1>{{ home.hero.title | safe }}</h1>
-    <p>{{ home.hero.subtitle | safe }}</p>
+    <h1>{{ home.hero.title | rich | safe }}</h1>
+    <p>{{ home.hero.subtitle | rich | safe }}</p>
     <div class="hero-cta">
       <a class="btn btn-out btn-hero" href="accompagnements.html">{{ home.hero.ctaLabel }}</a>
     </div>

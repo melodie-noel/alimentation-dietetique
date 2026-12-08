@@ -27,6 +27,10 @@ module.exports = function (eleventyConfig) {
     let out = escapeHtml(value);
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    // ==mot== -> mot surligné dans la couleur de marque (classe .kw)
+    out = out.replace(/==([^=\n]+)==/g, '<span class="kw">$1</span>');
+    // __mot__ -> mot manuscrit (Caveat corail, classe .hand) pour les gros titres
+    out = out.replace(/__([^_\n]+)__/g, '<span class="hand">$1</span>');
     out = out.replace(/\r\n|\r|\n/g, "<br>\n");
     return out;
   });

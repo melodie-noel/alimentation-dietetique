@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "eyebrow": "À propos",
+    "title": "Faisons __connaissance__",
+    "lead": "Ingénieure chimiste reconvertie en diététicienne-nutritionniste, j'ai complété mon approche par une solide formation en hypnose. Une évolution portée par une conviction simple : l'alimentation ne se résume pas à ce qu'il y a dans l'assiette.",
+    "image": "/assets/img/apropos-illustration.png",
+    "imageAlt": "Illustration de Mélodie Noël, une pomme verte dans une main et une montre d'hypnose dans l'autre, entourée de légumes, d'eau et d'une bougie"
+  },
+  "whoami": {
+    "title": "Qui suis-je ?",
+    "intro": "Avant d'être diététicienne, je suis surtout… un peu tout ça à la fois :",
+    "items": [
+      { "text": "Une **gourmande**, qui aime manger…" },
+      { "text": "Une **cuisinière**, qui a peu de temps…" },
+      { "text": "Une **maman**, qui doit plaire à tous…" },
+      { "text": "Une **femme**, qui ne veut pas se priver…" }
+    ]
+  },
+  "parcours": {
+    "eyebrow": "Mon parcours",
+    "title": "Trois métiers, un même fil conducteur",
+    "cards": [
+      { "year": "Au départ", "title": "Ingénieure chimiste", "text": "Spécialisée en prévention des risques et santé au travail. L'envie d'agir concrètement sur le bien-être des gens était déjà là." },
+      { "year": "Depuis 2014", "title": "Diététicienne-Nutritionniste", "text": "Diplômée d'un BTS Diététique, installée en cabinet libéral à Maisons-Alfort. Un rééquilibrage sans régime strict, calé sur votre vraie vie." },
+      { "year": "Depuis 2022", "title": "Praticienne en hypnose", "text": "Formée à l'hypnose ericksonienne, pour dénouer aussi le rapport émotionnel à l'alimentation et provoquer le fameux déclic." }
+    ]
+  },
+  "peches": {
+    "eyebrow": "Soyons honnêtes",
+    "title": "Mes petits péchés à moi",
+    "lead": "Vous allez me dévoiler tous vos petits péchés alimentaires, laissez-moi vous mettre à l'aise en vous disant en premier quels sont les miens :",
+    "items": [
+      { "text": "En première position, nous trouvons le fromage… Difficile de résister ! Donc lorsque je vous dis que la portion moyenne est de 30 g par jour… je compatis." },
+      { "text": "En seconde position, le chocolat… Un carré, la blague ! 3, c'est déjà plus réaliste ! Eh oui, le chocolat au lait est meilleur que le chocolat noir." },
+      { "text": "Et enfin, sur la troisième marche du podium : l'apéro avec les copines… un verre, ou plutôt deux lors d'une soirée festive !" }
+    ],
+    "close": "Bref, je ne suis pas la diététicienne parfaite… et c'est tant mieux ! Mon métier n'est pas de vous imposer un modèle, mais de vous aider à trouver un équilibre durable qui laisse aussi une place aux plaisirs de la vie.",
+    "image": "/assets/img/peches-illus.webp",
+    "imageAlt": "Illustration : Mélodie Noël tenant une pomme verte d'une main et un burger de l'autre"
+  },
+  "cta": {
+    "title": "On se rencontre ?",
+    "text": "Au cabinet à Maisons-Alfort, par téléphone ou en visio — comme vous voulez.",
+    "btn1Label": "Prendre rendez-vous",
+    "btn1Href": "contact.html",
+    "btn2Label": "Voir les accompagnements",
+    "btn2Href": "accompagnements.html"
+  },
+  "blocks": []
+}

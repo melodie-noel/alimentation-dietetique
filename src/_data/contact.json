@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Prenons __rendez-vous__",
+    "lead": "Au cabinet à Maisons-Alfort, par téléphone ou en visio. Le plus simple pour réserver un créneau : Doctolib, en quelques clics.",
+    "btnLabel": "Réserver sur Doctolib",
+    "btnHref": "https://www.doctolib.fr/dieteticien/maisons-alfort/melodie-noel"
+  },
+  "coord": {
+    "eyebrow": "Coordonnées",
+    "title": "Où me trouver",
+    "photo": "/assets/img/cabinet.jpg",
+    "photoAlt": "Le cabinet de consultation de Mélodie Noël à Maisons-Alfort",
+    "address": "22D rue Georges Gaumé, Bâtiment D\n94700 Maisons-Alfort",
+    "accessNote": "Métro 8 — Les Juilliottes (sortie 1), à 400 m",
+    "doctolibLabel": "Réserver sur Doctolib",
+    "doctolibHref": "https://www.doctolib.fr/dieteticien/maisons-alfort/melodie-noel",
+    "rdvNote": "Cabinet · téléphone · visio",
+    "phone": "07 82 40 43 01",
+    "phoneLink": "+33782404301",
+    "email": "mnoel.diet@gmail.com"
+  },
+  "form": {
+    "eyebrow": "Un message",
+    "title": "Une question avant de réserver ?",
+    "intro": "Écrivez-moi en quelques lignes, je vous réponds rapidement. Pour réserver directement un créneau, passez plutôt par Doctolib.",
+    "submitLabel": "Envoyer le message",
+    "successText": "Merci, votre message a bien été envoyé. Je vous réponds au plus vite.",
+    "cancelNote": "**Tout rendez-vous non annulé au moins 24 h à l'avance reste dû.** Un simple message suffit pour décaler.",
+    "cancelAside": "Les consultations ne sont pas prises en charge par la Sécurité sociale ; une facture est disponible sur demande pour votre mutuelle."
+  },
+  "blocks": []
+}

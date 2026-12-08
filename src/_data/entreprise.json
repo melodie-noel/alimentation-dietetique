@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "En entreprise · Sur site ou en visio",
-    "title": "Bien manger, <span class=\"hand\">mieux travailler</span>.",
+    "title": "Bien manger, __mieux travailler__.",
     "lead": "Vous souhaitez instaurer cette culture dans votre entreprise, pour des équipes plus énergiques, plus sereines et plus performantes ?"
   },
   "promesses": [
@@ -141,7 +141,7 @@
   "themes": {
     "eyebrow": "Idées de sujet",
     "title": "Et si c'était votre tour ?",
-    "lead": "Quelques thèmes possibles — et bien plus encore. Chaque intervention est <strong>100 % personnalisable</strong> selon vos besoins.",
+    "lead": "Quelques thèmes possibles — et bien plus encore. Chaque intervention est **100 % personnalisable** selon vos besoins.",
     "items": [
       {
         "texte": "Équilibre nutritionnel et performance durable",
@@ -167,7 +167,7 @@
   },
   "cta": {
     "title": "Discutons-en",
-    "text": "Le devis est établi après un premier entretien en visio, <strong>gratuit et sans engagement</strong>, pour cerner vos besoins et construire l'intervention qui vous ressemble.",
+    "text": "Le devis est établi après un premier entretien en visio, **gratuit et sans engagement**, pour cerner vos besoins et construire l'intervention qui vous ressemble.",
     "btnContact": "Me contacter",
     "btnPlaquette": "Télécharger la plaquette",
     "flyer": "/assets/flyers/flyer-entreprise-2026.pdf"

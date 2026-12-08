@@ -8,17 +8,17 @@ themeColor: "#4E9D3F"
 ogTitle: "Contact — Mélodie Noël"
 ogDescription: "Prenez rendez-vous au cabinet de Maisons-Alfort, par téléphone ou en visio."
 ---
-{% raw %}
+{%- from "blocks.njk" import freeBlocks -%}
 <main id="main">
 
   <!-- HERO -->
   <section class="page-hero page-hero--sand">
     <div class="wrap page-hero-split page-hero-split--contact">
       <div class="page-hero-text">
-        <p class="eyebrow">Contact</p>
-        <h1>Prenons <span class="hand">rendez-vous</span></h1>
-        <p class="lead">Au cabinet à Maisons-Alfort, par téléphone ou en visio. Le plus simple pour réserver un créneau : Doctolib, en quelques clics.</p>
-        <div class="cta-row"><a class="cta" href="https://www.doctolib.fr/dieteticien/maisons-alfort/melodie-noel" target="_blank" rel="noopener">Réserver sur Doctolib</a></div>
+        <p class="eyebrow">{{ contact.hero.eyebrow }}</p>
+        <h1>{{ contact.hero.title | rich | safe }}</h1>
+        <p class="lead">{{ contact.hero.lead | rich | safe }}</p>
+        <div class="cta-row"><a class="cta" href="{{ contact.hero.btnHref }}" target="_blank" rel="noopener">{{ contact.hero.btnLabel }}</a></div>
       </div>
       <div class="page-hero-illus page-hero-illus--contact" aria-hidden="true"><img src="assets/img/hero-contact.webp" alt="" width="1400" height="932" loading="eager"></div>
     </div>
@@ -27,14 +27,14 @@ ogDescription: "Prenez rendez-vous au cabinet de Maisons-Alfort, par téléphone
   <!-- COORDONNEES -->
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Coordonnées</p><h2>Où me trouver</h2></div>
+      <div class="sec-head"><p class="eyebrow">{{ contact.coord.eyebrow }}</p><h2>{{ contact.coord.title }}</h2></div>
       <div class="contact-layout">
-        <div class="contact-photo"><img src="assets/img/cabinet.jpg" alt="Le cabinet de consultation de Mélodie Noël à Maisons-Alfort" loading="lazy"></div>
+        <div class="contact-photo"><img src="{{ contact.coord.photo }}" alt="{{ contact.coord.photoAlt }}" loading="lazy"></div>
         <div class="contact-grid">
-        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span><div><h3>Adresse</h3><p>22D rue Georges Gaumé, Bâtiment&nbsp;D<br>94700 Maisons-Alfort</p><p style="font-weight:500;color:var(--terra)">Métro&nbsp;8 — Les Juilliottes (sortie&nbsp;1), à 400&nbsp;m</p></div></div>
-        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>Rendez-vous</h3><p><a href="https://www.doctolib.fr/dieteticien/maisons-alfort/melodie-noel" target="_blank" rel="noopener">Réserver sur Doctolib</a></p><p style="font-weight:500;color:var(--terra)">Cabinet · téléphone · visio</p></div></div>
-        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4h3l1.5 4.5L7.6 10a11 11 0 0 0 6.4 6.4l1.5-1.9L20 16v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Téléphone</h3><p><a href="tel:+33782404301">07 82 40 43 01</a></p></div></div>
-        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Email</h3><p><a href="mailto:mnoel.diet@gmail.com">mnoel.diet@gmail.com</a></p></div></div>
+        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span><div><h3>Adresse</h3><p>{{ contact.coord.address | rich | safe }}</p><p style="font-weight:500;color:var(--terra)">{{ contact.coord.accessNote }}</p></div></div>
+        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>Rendez-vous</h3><p><a href="{{ contact.coord.doctolibHref }}" target="_blank" rel="noopener">{{ contact.coord.doctolibLabel }}</a></p><p style="font-weight:500;color:var(--terra)">{{ contact.coord.rdvNote }}</p></div></div>
+        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4h3l1.5 4.5L7.6 10a11 11 0 0 0 6.4 6.4l1.5-1.9L20 16v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Téléphone</h3><p><a href="tel:{{ contact.coord.phoneLink }}">{{ contact.coord.phone }}</a></p></div></div>
+        <div class="contact-item"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Email</h3><p><a href="mailto:{{ contact.coord.email }}">{{ contact.coord.email }}</a></p></div></div>
       </div>
       </div>
       <div class="map"><iframe title="Plan d'accès au cabinet" src="https://www.google.com/maps?q=22D+rue+Georges+Gaum%C3%A9+94700+Maisons-Alfort&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -44,8 +44,8 @@ ogDescription: "Prenez rendez-vous au cabinet de Maisons-Alfort, par téléphone
   <!-- FORMULAIRE -->
   <section class="sec alt" id="formulaire">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Un message</p><h2>Une question avant de réserver ?</h2></div>
-      <p class="lead" style="margin-bottom:22px">Écrivez-moi en quelques lignes, je vous réponds rapidement. Pour réserver directement un créneau, passez plutôt par Doctolib.</p>
+      <div class="sec-head"><p class="eyebrow">{{ contact.form.eyebrow }}</p><h2>{{ contact.form.title }}</h2></div>
+      <p class="lead" style="margin-bottom:22px">{{ contact.form.intro | rich | safe }}</p>
       <form class="form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
@@ -55,9 +55,9 @@ ogDescription: "Prenez rendez-vous au cabinet de Maisons-Alfort, par téléphone
         </div>
         <div><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
         <div><label for="f-msg">Votre message</label><textarea id="f-msg" name="message" required></textarea></div>
-        <button class="btn btn-dark" type="submit">Envoyer le message</button>
+        <button class="btn btn-dark" type="submit">{{ contact.form.submitLabel }}</button>
       </form>
-      <p class="form-ok" id="form-ok" role="status" tabindex="-1" hidden>Merci, votre message a bien été envoyé. Je vous réponds au plus vite.</p>
+      <p class="form-ok" id="form-ok" role="status" tabindex="-1" hidden>{{ contact.form.successText }}</p>
       <div class="rdv-note rdv-note--lg" style="margin-top:26px">
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <rect x="6" y="9" width="36" height="33" rx="5" fill="#FFFBF2" stroke="#B85420" stroke-width="2"/>
@@ -67,10 +67,11 @@ ogDescription: "Prenez rendez-vous au cabinet de Maisons-Alfort, par téléphone
           <circle cx="15" cy="34" r="2" fill="#ECE3D2"/>
           <path d="M21 34.5l2.4 2.4L29 31.5" stroke="#4E9D3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <p><strong>Tout rendez-vous non annulé au moins 24&nbsp;h à l'avance reste dû.</strong> Un simple message suffit pour décaler. <span class="rdv-aside">Les consultations ne sont pas prises en charge par la Sécurité sociale&nbsp;; une facture est disponible sur demande pour votre mutuelle.</span></p>
+        <p>{{ contact.form.cancelNote | rich | safe }} <span class="rdv-aside">{{ contact.form.cancelAside }}</span></p>
       </div>
     </div>
   </section>
 
+  {{ freeBlocks(contact.blocks) }}
+
 </main>
-{% endraw %}

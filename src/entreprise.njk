@@ -16,7 +16,7 @@ ogDescription: "Bien manger, mieux travailler. Des interventions originales alli
     <div class="wrap page-hero-split">
       <div class="page-hero-text">
         <p class="eyebrow">{{ entreprise.hero.eyebrow }}</p>
-        <h1>{{ entreprise.hero.title | safe }}</h1>
+        <h1>{{ entreprise.hero.title | rich | safe }}</h1>
         <p class="lead">{{ entreprise.hero.lead }}</p>
       </div>
       <div class="page-hero-illus page-hero-illus--desk" aria-hidden="true"><img src="assets/img/hero-entreprise.webp" alt="" width="1153" height="1023" loading="eager"></div>
@@ -84,7 +84,7 @@ ogDescription: "Bien manger, mieux travailler. Des interventions originales alli
       <div class="sec-head">
         <p class="eyebrow">{{ entreprise.themes.eyebrow }}</p>
         <h2>{{ entreprise.themes.title }}</h2>
-        <p class="lead">{{ entreprise.themes.lead | safe }}</p>
+        <p class="lead">{{ entreprise.themes.lead | rich | safe }}</p>
       </div>
       <div class="topics cascade" aria-label="Idées de sujet">{% for t in entreprise.themes.items %}<span class="topic t-{{ t.couleur }}"><span class="dot" aria-hidden="true"></span>{{ t.texte }}</span>{% endfor %}</div>
     </div>
@@ -96,7 +96,7 @@ ogDescription: "Bien manger, mieux travailler. Des interventions originales alli
   <section class="cta-band cta-band--light">
     <div class="wrap">
       <h2>{{ entreprise.cta.title }}</h2>
-      <p>{{ entreprise.cta.text | safe }}</p>
+      <p>{{ entreprise.cta.text | rich | safe }}</p>
       <div class="tarifs" style="justify-content:center">
         <a class="btn btn-dark" href="contact.html#formulaire">{{ entreprise.cta.btnContact }}</a>
         <a class="btn btn-out" href="{{ entreprise.cta.flyer }}" target="_blank" rel="noopener" aria-label="Télécharger la plaquette entreprise (PDF)">{{ entreprise.cta.btnPlaquette }}</a>

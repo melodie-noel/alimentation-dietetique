@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,251,242,.88);backdr
 .hero .wrap{width:100%}
 .hero .inner{max-width:560px;position:relative;z-index:2;padding:40px 0}
 .hero .eyebrow{color:var(--terra);margin-bottom:12px;font-size:clamp(.84rem,1.7vw,.95rem);letter-spacing:.2em;white-space:normal}
-.hero .kw{font-weight:800;color:var(--noir)}
+.kw{font-weight:800;color:var(--noir)}
 .hero h1{font-size:clamp(2.1rem,4.4vw,3rem);color:#2a2118;line-height:1.03;margin-left:-.045em}
 .hero h1 .hand{font-family:"Caveat",cursive;color:var(--corail);font-weight:700;font-size:1.32em;line-height:.7}
 .hero h1 .u{position:relative;white-space:nowrap}

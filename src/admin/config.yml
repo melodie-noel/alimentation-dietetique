@@ -47,8 +47,8 @@ collections:
             widget: object
             fields:
               - { label: "Surtitre", name: eyebrow, widget: string }
-              - { label: "Titre", name: title, widget: string, hint: "Vous pouvez garder <br> et <span class=\"hand\">…</span> pour le style manuscrit." }
-              - { label: "Sous-titre", name: subtitle, widget: text, hint: "Conservez les <span class=\"kw\">…</span> pour les mots en couleur." }
+              - { label: "Titre", name: title, widget: text, hint: "Entrée = nouvelle ligne. Mot manuscrit : `__mot__`." }
+              - { label: "Sous-titre", name: subtitle, widget: text, hint: "Un mot en couleur : écrivez-le entre deux signes égal, ex. `==équilibre==`." }
               - { label: "Libellé du bouton", name: ctaLabel, widget: string }
           - label: "Section « Mon approche »"
             name: approche
@@ -56,7 +56,7 @@ collections:
             fields:
               - { label: "Surtitre", name: eyebrow, widget: string }
               - { label: "Titre", name: title, widget: string }
-              - { label: "Introduction", name: intro, widget: text, hint: "Appuyez sur Entrée pour un retour à la ligne. *mot* = italique, **mot** = gras." }
+              - { label: "Introduction", name: intro, widget: text, hint: "Entrée = nouvelle ligne. Gras : `**mot**` — Italique : `*mot*` — Couleur : `==mot==`." }
               - { label: "Slogan", name: slogan, widget: text, hint: "Phrase d'accroche placée avant les deux piliers." }
               - label: "Les deux piliers"
                 name: pills
@@ -163,7 +163,7 @@ collections:
             widget: object
             fields:
               - { label: "Surtitre", name: eyebrow, widget: string }
-              - { label: "Titre", name: title, widget: string, hint: "Conservez <span class=\"hand\">…</span> pour le mot manuscrit." }
+              - { label: "Titre", name: title, widget: string, hint: "Mot manuscrit : `__mot__`." }
               - { label: "Accroche", name: lead, widget: text }
           - label: "Promesses (blocs avec icône)"
             name: promesses
@@ -231,7 +231,7 @@ collections:
             fields:
               - { label: "Surtitre", name: eyebrow, widget: string }
               - { label: "Titre", name: title, widget: string }
-              - { label: "Introduction", name: lead, widget: string, hint: "Le <strong>…</strong> met en gras." }
+              - { label: "Introduction", name: lead, widget: string, hint: "Gras : `**mot**`." }
               - label: "Thèmes (ajout / suppression libres)"
                 name: items
                 widget: list
@@ -423,6 +423,172 @@ collections:
               - { label: "Texte", name: text, widget: text }
               - { label: "Libellé du bouton", name: ctaLabel, widget: string }
               - { label: "Lien du bouton", name: ctaHref, widget: string }
+          - label: "Blocs libres (ajouter / déplacer)"
+            name: blocks
+            label_singular: "Bloc"
+            widget: list
+            required: false
+            hint: "Ajoutez des blocs et glissez-les pour les réordonner. Ils s'affichent en bas de la page."
+            types:
+              - label: "Bloc texte"
+                name: text
+                widget: object
+                summary: "Texte — {{fields.title}}"
+                fields:
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+              - label: "Bloc image + texte"
+                name: imageText
+                widget: object
+                summary: "Image + texte — {{fields.title}}"
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Texte alternatif de l'image (accessibilité)", name: alt, widget: string, required: false }
+                  - label: "Position de l'image"
+                    name: imagePos
+                    widget: select
+                    default: "gauche"
+                    options:
+                      - { label: "À gauche", value: "gauche" }
+                      - { label: "À droite", value: "droite" }
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+      - name: apropos
+        label: Page À propos
+        file: src/_data/apropos.json
+        format: json
+        fields:
+          - label: "Héro (haut de page)"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: text, hint: "Mot manuscrit : `__mot__`." }
+              - { label: "Accroche", name: lead, widget: text }
+              - { label: "Image", name: image, widget: image }
+              - { label: "Texte alternatif de l'image", name: imageAlt, widget: string }
+          - label: "Section « Qui suis-je ? »"
+            name: whoami
+            widget: object
+            fields:
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Introduction", name: intro, widget: text }
+              - label: "Bulles (ajout / suppression libres)"
+                name: items
+                widget: list
+                hint: "Un mot en gras : `**mot**`. L'icône suit la position de la bulle."
+                fields:
+                  - { label: "Texte", name: text, widget: string }
+          - label: "Section « Mon parcours »"
+            name: parcours
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: string }
+              - label: "Étapes (ajout / suppression libres)"
+                name: cards
+                widget: list
+                hint: "L'icône suit la position de l'étape."
+                fields:
+                  - { label: "Repère (ex. « Depuis 2014 »)", name: year, widget: string }
+                  - { label: "Titre", name: title, widget: string }
+                  - { label: "Texte", name: text, widget: text }
+          - label: "Section « Mes petits péchés »"
+            name: peches
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Accroche", name: lead, widget: text }
+              - label: "Péchés (ajout / suppression libres)"
+                name: items
+                widget: list
+                fields:
+                  - { label: "Texte", name: text, widget: text }
+              - { label: "Phrase de conclusion", name: close, widget: text }
+              - { label: "Image", name: image, widget: image }
+              - { label: "Texte alternatif de l'image", name: imageAlt, widget: string }
+          - label: "Bloc final « On se rencontre ? »"
+            name: cta
+            widget: object
+            fields:
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Texte", name: text, widget: text }
+              - { label: "Bouton 1 — libellé", name: btn1Label, widget: string }
+              - { label: "Bouton 1 — lien", name: btn1Href, widget: string }
+              - { label: "Bouton 2 — libellé", name: btn2Label, widget: string }
+              - { label: "Bouton 2 — lien", name: btn2Href, widget: string }
+          - label: "Blocs libres (ajouter / déplacer)"
+            name: blocks
+            label_singular: "Bloc"
+            widget: list
+            required: false
+            hint: "Ajoutez des blocs et glissez-les pour les réordonner. Ils s'affichent en bas de la page."
+            types:
+              - label: "Bloc texte"
+                name: text
+                widget: object
+                summary: "Texte — {{fields.title}}"
+                fields:
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+              - label: "Bloc image + texte"
+                name: imageText
+                widget: object
+                summary: "Image + texte — {{fields.title}}"
+                fields:
+                  - { label: "Image", name: image, widget: image }
+                  - { label: "Texte alternatif de l'image (accessibilité)", name: alt, widget: string, required: false }
+                  - label: "Position de l'image"
+                    name: imagePos
+                    widget: select
+                    default: "gauche"
+                    options:
+                      - { label: "À gauche", value: "gauche" }
+                      - { label: "À droite", value: "droite" }
+                  - { label: "Titre (facultatif)", name: title, widget: string, required: false }
+                  - { label: "Texte", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [], hint: "Barre d'outils : gras, italique, lien, listes." }
+      - name: contact
+        label: Page Contact
+        file: src/_data/contact.json
+        format: json
+        fields:
+          - label: "Héro (haut de page)"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: string, hint: "Mot manuscrit : `__mot__`." }
+              - { label: "Accroche", name: lead, widget: text }
+              - { label: "Bouton — libellé", name: btnLabel, widget: string }
+              - { label: "Bouton — lien", name: btnHref, widget: string }
+          - label: "Section « Coordonnées »"
+            name: coord
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Photo du cabinet", name: photo, widget: image }
+              - { label: "Texte alternatif de la photo", name: photoAlt, widget: string }
+              - { label: "Adresse", name: address, widget: text, hint: "Entrée = nouvelle ligne." }
+              - { label: "Accès (métro, etc.)", name: accessNote, widget: string }
+              - { label: "Rendez-vous — libellé du lien", name: doctolibLabel, widget: string }
+              - { label: "Rendez-vous — lien", name: doctolibHref, widget: string }
+              - { label: "Rendez-vous — note", name: rdvNote, widget: string }
+              - { label: "Téléphone (affiché)", name: phone, widget: string }
+              - { label: "Téléphone (lien d'appel, format +33…)", name: phoneLink, widget: string }
+              - { label: "Email", name: email, widget: string }
+          - label: "Section « Formulaire »"
+            name: form
+            widget: object
+            fields:
+              - { label: "Surtitre", name: eyebrow, widget: string }
+              - { label: "Titre", name: title, widget: string }
+              - { label: "Introduction", name: intro, widget: text }
+              - { label: "Libellé du bouton d'envoi", name: submitLabel, widget: string }
+              - { label: "Message de confirmation", name: successText, widget: text }
+              - { label: "Note d'annulation", name: cancelNote, widget: text, hint: "Gras : `**mot**`." }
+              - { label: "Précision (Sécurité sociale, facture…)", name: cancelAside, widget: text }
           - label: "Blocs libres (ajouter / déplacer)"
             name: blocks
             label_singular: "Bloc"
