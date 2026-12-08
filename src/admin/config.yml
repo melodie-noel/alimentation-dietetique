@@ -1,8 +1,8 @@
 # --- DecapBridge (PKCE) ---
 backend:
   name: git-gateway
-  repo: aderazey/melodie-noel
-  branch: preprod
+  repo: melodie-noel/alimentation-dietetique
+  branch: main
   auth_type: pkce
   base_url: https://auth.decapbridge.com
   auth_endpoint: /sites/195a58bc-fe46-462c-903f-3be9e7eb38fe/pkce
@@ -27,7 +27,7 @@ auth:
   avatar_url_claim: avatar_url
 
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
-site_url: https://preprod--melodie-noel.netlify.app
+site_url: https://www.alimentation-dietetique.com
 
 locale: fr
 media_folder: "src/assets/img"
@@ -272,6 +272,7 @@ collections:
                   - { label: "Image en grand (lightbox)", name: chartFull, widget: string, hint: "Souvent la même que la miniature." }
                   - { label: "Libellé du bouton « voir l'exemple »", name: chartLabel, widget: string }
                   - { label: "Légende de l'image", name: chartCaption, widget: string }
+          - label: "Section « Pour qui ? Pour quoi ? »"
             name: pourqui
             widget: object
             fields:
