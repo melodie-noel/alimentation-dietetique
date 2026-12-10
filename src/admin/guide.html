@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Documentation — Site de Mélodie Noël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soleil:#F2CA47; --clem:#F4863F; --corail:#EE5B47; --terra:#B85420;
+    --vert:#4E9D3F; --noir:#1E1B17; --ink:#34312A; --creme:#FFFBF2;
+    --sable:#FBF4E4; --line:#ECE3D2; --white:#fff;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);
+    background:var(--creme);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  .hand{font-family:"Caveat",cursive;font-weight:700}
+  .kw{color:var(--clem);font-weight:700}
+  a{color:var(--terra)}
+  h1,h2,h3,h4{color:var(--noir);line-height:1.2;font-weight:800}
+  code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    background:var(--sable);border:1px solid var(--line);border-radius:5px;
+    padding:.08em .4em;font-size:.86em;color:var(--terra);white-space:nowrap}
+  pre{background:var(--noir);color:#F6EEDC;border-radius:12px;padding:18px 20px;
+    overflow:auto;font-size:14px;line-height:1.6;margin:0}
+  pre code{background:none;border:none;color:inherit;padding:0;white-space:pre;font-size:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* Header */
+  header.top{background:linear-gradient(160deg,#fff 0%,var(--sable) 100%);
+    border-bottom:1px solid var(--line)}
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:46px 22px 40px}
+  .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12.5px;color:var(--vert);margin:0 0 10px}
+  header.top h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px}
+  header.top p.lead{font-size:18px;max-width:62ch;margin:0;color:var(--ink)}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink)}
+  .pill b{color:var(--terra)}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,251,242,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .toc-inner{max-width:var(--maxw);margin:0 auto;padding:11px 22px;
+    display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  nav.toc a{text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600;
+    padding:5px 11px;border-radius:999px;border:1px solid transparent}
+  nav.toc a:hover{border-color:var(--line);background:#fff}
+  nav.toc a.me{color:var(--vert)} nav.toc a.dev{color:var(--terra)}
+
+  main{padding:8px 0 40px}
+  section.band{padding:34px 0}
+  .audience-head{display:flex;align-items:center;gap:14px;margin:30px 0 6px}
+  .audience-head .tag{font-size:12px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;padding:6px 12px;border-radius:999px;color:#fff}
+  .tag.me{background:var(--vert)} .tag.dev{background:var(--terra)}
+  .audience-head h2{font-size:clamp(23px,3.4vw,30px);margin:0}
+  .audience-sub{color:var(--ink);opacity:.85;margin:2px 0 8px;max-width:64ch}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px 26px;margin:18px 0;box-shadow:0 1px 0 rgba(30,27,23,.03)}
+  .card h3{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .card h3 .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sable);
+    color:var(--terra);font-size:14px;display:grid;place-items:center;border:1px solid var(--line)}
+  .card h4{font-size:15.5px;margin:18px 0 6px;color:var(--terra)}
+  .card p{margin:9px 0}
+  .card ul,.card ol{margin:9px 0;padding-left:22px}
+  .card li{margin:5px 0}
+
+  .note{border-left:4px solid var(--soleil);background:var(--sable);
+    border-radius:0 10px 10px 0;padding:13px 16px;margin:14px 0;font-size:15.5px}
+  .note.warn{border-left-color:var(--corail)}
+  .note.tip{border-left-color:var(--vert)}
+  .note b{color:var(--noir)}
+
+  table.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  table.tbl th,table.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.tbl th{color:var(--noir);font-size:13px;text-transform:uppercase;letter-spacing:.05em;background:var(--sable)}
+  table.tbl tr:last-child td{border-bottom:none}
+  table.tbl td code{white-space:nowrap}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .sw{display:flex;align-items:center;gap:8px;font-size:13px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px}
+  .sw i{width:26px;height:26px;border-radius:7px;display:block;border:1px solid rgba(0,0,0,.08)}
+  .sw code{white-space:nowrap}
+
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:16px 0}
+  .flow .step{flex:1;min-width:150px;background:var(--sable);border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px}
+  .flow .step b{display:block;color:var(--terra);font-size:13px;margin-bottom:3px}
+  .flow .arr{align-self:center;color:var(--clem);font-weight:800;padding:0 10px;font-size:20px}
+  @media(max-width:720px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);padding:4px 0}}
+
+  footer{border-top:1px solid var(--line);background:var(--sable);margin-top:20px}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:26px 22px;font-size:14px;color:var(--ink)}
+  .foot-inner .hand{font-size:22px;color:var(--vert)}
+  .divider{height:1px;background:var(--line);border:none;margin:0}
+  .schema-wrap{margin:16px 0}
+  @media(max-width:640px){.schema-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.schema-wrap svg{min-width:660px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">Documentation du projet</p>
+    <h1>Le site de Mélodie Noël</h1>
+    <p class="lead">Ce guide explique comment <b>modifier toi-même le contenu de ton site</b>, en toute autonomie et sans aucune connaissance technique.</p>
+    <div class="meta-row">
+      <span class="pill">Site&nbsp;: <b>alimentation-dietetique.com</b></span>
+      <span class="pill">Moteur&nbsp;: <b>Eleventy</b></span>
+      <span class="pill">Édition&nbsp;: <b>Decap CMS</b></span>
+      <span class="pill">Hébergement&nbsp;: <b>Netlify</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a class="me" href="#pour-melodie">👋 Pour Mélodie</a>
+    <a class="me" href="#schema">Le schéma</a>
+    <a class="me" href="#connexion">Se connecter</a>
+    <a class="me" href="#pages">Les pages</a>
+    <a class="me" href="#texte">Mettre en forme</a>
+    <a class="me" href="#blocs">Blocs libres</a>
+    <a class="me" href="#publier">Publier</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ PARTIE 1 : MÉLODIE ============ -->
+<section class="band wrap" id="pour-melodie">
+  <div class="audience-head">
+    <span class="tag me">Ton guide</span>
+    <h2>Modifier le contenu de ton site</h2>
+  </div>
+  <p class="audience-sub">Pas besoin de savoir coder. Le texte, les images et les petits « blocs » se modifient depuis un espace d'édition en ligne. Cette partie explique comment, pas à pas.</p>
+
+  <div class="card">
+    <h3><span class="n">?</span> En deux mots, c'est quoi ce site&nbsp;?</h3>
+    <p>C'est un site <b>« vitrine »</b> : il présente ton activité, il ne vend rien en ligne et ne stocke aucune donnée sensible. Les visiteurs te trouvent, lisent tes accompagnements, puis te contactent (formulaire, Doctolib, téléphone).</p>
+    <p>Techniquement, le site est <b>pré-fabriqué</b> : à chaque modification, une version complète du site est reconstruite puis mise en ligne automatiquement. Tu n'as jamais à toucher à ça — tu modifies juste le contenu, le reste se fait tout seul.</p>
+  </div>
+
+  <div class="card" id="schema">
+    <h3><span class="n">▸</span> Comment tout s'articule (le schéma)</h3>
+    <p>Derrière le site, quelques outils se passent le relais. La bonne nouvelle&nbsp;: <b>tu n'interviens qu'à la première étape</b>. Tout le reste est automatique.</p>
+    <div class="schema-wrap">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="Schéma : Mélodie édite le contenu dans le CMS, qui enregistre sur GitHub ; un développeur peut aussi pousser du code sur GitHub depuis son terminal. GitHub déclenche Netlify qui reconstruit et met à jour le site en ligne." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'Hanken Grotesk',sans-serif">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#F4863F"/></marker>
+      </defs>
+      <!-- main connectors -->
+      <g stroke="#F4863F" stroke-width="2.5" marker-end="url(#ah)">
+        <line x1="185" y1="96" x2="283" y2="96"/>
+        <line x1="455" y1="96" x2="553" y2="96"/>
+        <line x1="725" y1="96" x2="823" y2="96"/>
+      </g>
+      <g font-size="12" fill="#B85420" text-anchor="middle" font-style="italic">
+        <text x="234" y="86">enregistre</text>
+        <text x="504" y="86">déclenche</text>
+        <text x="774" y="86">met à jour</text>
+      </g>
+      <!-- node 1 : Toi / CMS -->
+      <g>
+        <rect x="15" y="50" width="170" height="92" rx="16" fill="#fff" stroke="#ECE3D2"/>
+        <rect x="15" y="50" width="170" height="6" rx="3" fill="#4E9D3F"/>
+        <text x="100" y="88" text-anchor="middle" font-size="26">✏️</text>
+        <text x="100" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E1B17">Toi</text>
+        <text x="100" y="170" text-anchor="middle" font-size="12.5" fill="#34312A">L'espace d'édition</text>
+        <text x="100" y="187" text-anchor="middle" font-size="12.5" fill="#34312A">(le CMS, sur /admin)</text>
+      </g>
+      <!-- node 2 : GitHub -->
+      <g>
+        <rect x="285" y="50" width="170" height="92" rx="16" fill="#fff" stroke="#ECE3D2"/>
+        <rect x="285" y="50" width="170" height="6" rx="3" fill="#B85420"/>
+        <text x="370" y="88" text-anchor="middle" font-size="26">📦</text>
+        <text x="370" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E1B17">GitHub</text>
+        <text x="370" y="170" text-anchor="middle" font-size="12.5" fill="#34312A">Le coffre-fort&nbsp;:</text>
+        <text x="370" y="187" text-anchor="middle" font-size="12.5" fill="#34312A">contenu, images, code</text>
+      </g>
+      <!-- node 3 : Netlify -->
+      <g>
+        <rect x="555" y="50" width="170" height="92" rx="16" fill="#fff" stroke="#ECE3D2"/>
+        <rect x="555" y="50" width="170" height="6" rx="3" fill="#F4863F"/>
+        <text x="640" y="88" text-anchor="middle" font-size="26">🔧</text>
+        <text x="640" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E1B17">Netlify</text>
+        <text x="640" y="170" text-anchor="middle" font-size="12.5" fill="#34312A">Reconstruit le site</text>
+        <text x="640" y="187" text-anchor="middle" font-size="12.5" fill="#34312A">automatiquement</text>
+      </g>
+      <!-- node 4 : Site en ligne -->
+      <g>
+        <rect x="825" y="50" width="170" height="92" rx="16" fill="#fff" stroke="#ECE3D2"/>
+        <rect x="825" y="50" width="170" height="6" rx="3" fill="#EE5B47"/>
+        <text x="910" y="88" text-anchor="middle" font-size="26">🌐</text>
+        <text x="910" y="120" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E1B17">Le site en ligne</text>
+        <text x="910" y="170" text-anchor="middle" font-size="12.5" fill="#34312A">Sa version à jour,</text>
+        <text x="910" y="187" text-anchor="middle" font-size="12.5" fill="#34312A">visible par tous</text>
+      </g>
+      <!-- developer box (feeds GitHub directly) -->
+      <g>
+        <rect x="285" y="252" width="200" height="96" rx="16" fill="#fff" stroke="#ECE3D2"/>
+        <rect x="285" y="252" width="200" height="6" rx="3" fill="#1E1B17"/>
+        <text x="385" y="292" text-anchor="middle" font-size="24">💻</text>
+        <text x="385" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#1E1B17">Développeur</text>
+        <text x="385" y="340" text-anchor="middle" font-size="12" fill="#34312A">pousse le code (git push)</text>
+      </g>
+      <line x1="385" y1="252" x2="378" y2="146" stroke="#B85420" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+      <text x="398" y="205" font-size="11" fill="#B85420" font-style="italic">en direct</text>
+      <!-- automation banner -->
+      <rect x="555" y="252" width="440" height="96" rx="16" fill="#FBF4E4" stroke="#ECE3D2"/>
+      <text x="775" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#1E1B17">⏱  Automatique — 1 à 3 minutes</text>
+      <text x="775" y="308" text-anchor="middle" font-size="12.5" fill="#34312A">Après ton clic sur «&#8239;Publier&#8239;», GitHub → Netlify →</text>
+      <text x="775" y="326" text-anchor="middle" font-size="12.5" fill="#34312A">site à jour s'enchaînent sans que tu aies rien à faire.</text>
+    </svg>
+    </div>
+    <div class="note tip"><b>En résumé&nbsp;:</b> toi, tu travailles uniquement dans le CMS. Un développeur, lui, peut mettre à jour le code directement sur GitHub depuis son terminal. Dans les deux cas, GitHub garde tout en mémoire et Netlify reconstruit le site tout seul.</div>
+  </div>
+
+  <div class="card" id="connexion">
+    <h3><span class="n">1</span> Se connecter à l'espace d'édition</h3>
+    <p>L'espace s'ouvre en ajoutant <code>/admin</code> à l'adresse du site&nbsp;:</p>
+    <pre><code>https://www.alimentation-dietetique.com/admin</code></pre>
+    <p>Tu arrives sur une page de connexion <b>DecapBridge</b>. Connecte-toi avec l'identifiant qui t'a été créé. Une fois connectée, tu vois la liste des pages à gauche.</p>
+    <div class="note tip"><b>Astuce&nbsp;:</b> mets cette adresse en favori. Sur téléphone, ça marche aussi — mais les textes longs sont plus confortables à écrire sur ordinateur.</div>
+  </div>
+
+  <div class="card" id="pages">
+    <h3><span class="n">2</span> Les 5 pages que tu peux modifier</h3>
+    <p>Dans la rubrique <b>« Pages du site »</b>, chaque page a sa fiche. Tu cliques dessus, tu modifies les champs, tu enregistres.</p>
+    <table class="tbl">
+      <tr><th>Page</th><th>Ce qu'on y trouve</th></tr>
+      <tr><td><b>Accueil</b></td><td>Bandeau d'entrée, ton approche, les motifs de consultation, les accompagnements, l'entreprise, les témoignages.</td></tr>
+      <tr><td><b>Entreprise</b></td><td>L'offre à destination des sociétés (ateliers, interventions).</td></tr>
+      <tr><td><b>Accompagnements</b></td><td>Le détail de tes spécialités (diététique, hypnose, bilans, suivi, tarifs).</td></tr>
+      <tr><td><b>À propos</b></td><td>Ton parcours, ta présentation, ce qui te tient à cœur.</td></tr>
+      <tr><td><b>Contact</b></td><td>Coordonnées, adresse, accès, formulaire, horaires.</td></tr>
+    </table>
+    <p>Chaque champ porte un <b>libellé en français</b> et, souvent, une petite phrase d'aide juste en dessous. Tu peux modifier presque tout&nbsp;: titres, textes, images, tarifs, témoignages…</p>
+  </div>
+
+  <div class="card" id="texte">
+    <h3><span class="n">3</span> Mettre un mot en gras, en couleur, à la ligne…</h3>
+    <p>Pour que tu n'aies jamais à écrire de code, on a installé un <b>petit vocabulaire</b> très simple. Tu encadres un mot avec des signes, et il s'affiche joliment sur le site&nbsp;:</p>
+    <table class="tbl">
+      <tr><th>Tu écris…</th><th>…et ça donne</th><th>À quoi ça sert</th></tr>
+      <tr><td><code>**équilibre**</code></td><td><strong>équilibre</strong></td><td>Mettre un mot en gras</td></tr>
+      <tr><td><code>*en douceur*</code></td><td><em>en douceur</em></td><td>Mettre en italique</td></tr>
+      <tr><td><code>==assiette==</code></td><td><span class="kw">assiette</span></td><td>Mot en couleur (orange de la charte)</td></tr>
+      <tr><td><code>__déclic__</code></td><td><span class="hand" style="font-size:1.3em">déclic</span></td><td>Mot « manuscrit » (écriture à la main)</td></tr>
+      <tr><td>Touche <b>Entrée</b></td><td>↵ saut de ligne</td><td>Passer à la ligne suivante</td></tr>
+    </table>
+    <div class="note"><b>Exemple&nbsp;:</b> si tu écris <code>Retrouvez énergie et fluidité en rééquilibrant votre ==assiette== et votre ==esprit==.</code>, le site affichera les mots « assiette » et « esprit » en couleur.</div>
+    <div class="note tip"><b>Bon réflexe&nbsp;:</b> on met en couleur ou en manuscrit <b>un mot à la fois</b>, pas des phrases entières — c'est plus élégant et plus lisible.</div>
+  </div>
+
+  <div class="card" id="blocs">
+    <h3><span class="n">4</span> Les « blocs libres » (ajouter du contenu en bas d'une page)</h3>
+    <p>Chaque page a tout en bas une section <b>« Blocs libres »</b>. C'est ton espace pour ajouter du contenu <b>quand tu veux, sans dépendre de personne</b>. Deux types de blocs&nbsp;:</p>
+    <div class="grid2">
+      <div><h4>📝 Bloc texte</h4><p>Un titre (facultatif) + un paragraphe. Idéal pour une actualité, une précision, une annonce.</p></div>
+      <div><h4>🖼️ Bloc image + texte</h4><p>Une image à gauche <b>ou</b> à droite, avec un texte à côté. Tu choisis le côté dans un menu déroulant.</p></div>
+    </div>
+    <p>Tu peux en <b>ajouter plusieurs</b>, et les <b>glisser pour les réordonner</b>. Dans ces blocs, tu disposes d'une petite barre d'outils (gras, italique, lien, listes) — pas besoin du vocabulaire ci-dessus.</p>
+    <div class="note tip"><b>Pour une image&nbsp;:</b> pense à remplir le champ « texte alternatif ». C'est une courte description de l'image, invisible à l'écran, mais lue par les moteurs de recherche et les personnes malvoyantes.</div>
+  </div>
+
+  <div class="card" id="publier">
+    <h3><span class="n">5</span> Enregistrer et publier</h3>
+    <p>Le site utilise un mode <b>« brouillon → publication »</b>. Rien n'est en ligne tant que tu ne le décides pas&nbsp;:</p>
+    <div class="flow">
+      <div class="step"><b>1. J'écris</b>Tu modifies et tu enregistres (« Save »). C'est un brouillon.</div>
+      <div class="arr">→</div>
+      <div class="step"><b>2. Je vérifie</b>Le statut passe en « En cours de contrôle ». Tu peux relire.</div>
+      <div class="arr">→</div>
+      <div class="step"><b>3. Je publie</b>Tu cliques sur « Publish ». Le site se reconstruit tout seul.</div>
+    </div>
+    <p>Après publication, compte <b>1 à 3 minutes</b> : le temps que le site soit reconstruit et mis en ligne. Rafraîchis la page ensuite pour voir le résultat.</p>
+    <div class="note warn"><b>Si une modif n'apparaît pas&nbsp;:</b> ce n'est presque jamais perdu. Attends 2-3 minutes, puis recharge la page <b>en vidant le cache</b> (Ctrl+Maj+R, ou Cmd+Maj+R sur Mac).</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">✓</span> À retenir / à ne pas toucher</h3>
+    <ul>
+      <li><b>Tu peux</b> changer librement textes, images, tarifs, témoignages, blocs libres.</li>
+      <li><b>Évite</b> de vider complètement un champ obligatoire (un titre de page, par exemple) : laisse au moins un texte.</li>
+      <li><b>Les mentions légales et la confidentialité</b> sont des pages sensibles : préviens ton développeur avant d'y toucher.</li>
+      <li>En cas de doute, enregistre en <b>brouillon</b> sans publier, et demande un avis.</li>
+    </ul>
+  </div>
+</section>
+
+
+<footer>
+  <div class="foot-inner">
+    <p class="hand">Bon développement&nbsp;!</p>
+    <p>Guide d'utilisation du site de <b>Mélodie Noël</b>, diététicienne-nutritionniste &amp; hypnothérapeute (Maisons-Alfort, 94).<br>
+    Projet réalisé et maintenu par <b>NAO INSIGHT</b> — Adeline.</p>
+    <p style="margin-top:14px;font-size:13px;opacity:.75">Documentation technique (pour un développeur) : fichier <code>docs/ARCHITECTURE.md</code> dans le dépôt du site.</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
